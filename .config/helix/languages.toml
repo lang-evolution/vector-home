@@ -1,0 +1,93 @@
+[[language]]
+name = "typescript"
+language-servers = ["typescript", "coverage-lsp"]
+file-types = ["ts"]
+formatter = { command = "deno", args = ["fmt", "-"] }
+
+[language-server.coverage-lsp]
+command = "coverage-lsp"
+args = ["run", "tools/python_test_lsp.py"]
+
+[[language]]
+name = "tsx"
+language-servers = ["typescript"]
+file-types = ["tsx"]
+formatter = { command = "deno", args = ["fmt", "-"] }
+
+[[language]]
+name = "javascript"
+language-servers = ["typescript"]
+formatter = { command = "deno", args = ["fmt", "-"] }
+
+[language-server.typescript]
+command = "typescript-language-server"
+args = ["--stdio"]
+
+[[language]]
+name = "python"
+language-servers = ["python_test_lsp"]
+# language-servers = ["python_test_lsp", "ty"]
+
+[language-server.python_test_lsp]
+command = "uv"
+args = ["run", "tools/python_test_lsp.py"]
+
+[language-server.ty]
+command = "uv"
+args = ["run", "ty", "server"]
+
+[[language]]
+name = "rust"
+
+[language.debugger]
+name = "bugstalker"
+transport = "stdio"
+command = "bs"
+args = [""]
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [ { name = "binary", completion = "filename" } ]
+args = { program = "{0}" }
+
+[[language.debugger.templates]]
+name = "binary-args"
+request = "launch"
+completion = [ { name = "binary", completion = "filename" }, { name = "args" } ]
+args = { program = "{0}", args = "{1:json}" }
+
+[[language]]
+name = "toml"
+formatter = { command = "taplo", args = ["format", "-"] }
+
+[[language]]
+name = "sml"
+scope = "source.sml"
+injection-regex = "sml"
+file-types = ["sml", "sig"]
+comment-token = "(*"
+indent = { tab-width = 2, unit = "  " }
+
+language-servers = [ "millet" ]
+
+[language-server.millet]
+command = "millet"
+
+
+[[language]]
+name = "mm0"
+language-servers = ["mm0"]
+file-types = ["mm0", "mm1"]
+scope = "scope.mm0"
+comment-token = "--"
+# formatter = { command = "mm4-rs", args = ["fmt", "-"] }
+
+[language-server.mm0]
+command = "mm0-rs"
+args = ["server"]
+
+[[grammar]]
+name = "mm0"
+source = { git = "~/tree-sitter-mm0" }
+

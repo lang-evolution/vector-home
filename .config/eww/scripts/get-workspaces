@@ -1,0 +1,7 @@
+# Initial output
+swaymsg -t get_workspaces | jq -c '[.[] | {name: .name, focused: .focused, visible: .visible}]'
+
+# Listen for changes
+swaymsg -m -t subscribe '["workspace"]' | while read -r line; do
+    swaymsg -t get_workspaces | jq -c '[.[] | {name: .name, focused: .focused, visible: .visible}]'
+done

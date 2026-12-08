@@ -1,0 +1,37 @@
+theme = "vesper"
+
+[editor]
+auto-save.after-delay.enable = true
+auto-save.after-delay.timeout = 250
+
+[editor.soft-wrap]
+enable = true
+
+[editor.gutters]
+layout = ["diff", "diagnostics"]
+
+[editor.statusline]
+left = ["file-name", "read-only-indicator"]
+right = [
+  "spinner",
+  "diagnostics",
+  "position",
+  "position-percentage",
+  "total-line-numbers",
+]
+center = [
+  "file-absolute-path"
+]
+diagnostics = ["warning", "error"]
+workspace-diagnostics = ["warning", "error"]
+
+[keys.insert]
+j = { k = "normal_mode" }
+
+[keys.normal]
+"`" = ":reload"
+q = ":write-quit-all"
+"A-f" = ":format"                                                                                 # Alt+f
+"A-a" = ":reload-all"                                                                             # Alt+a
+"A-r" = ":append-output %{selection}"
+"space" = { f = "file_picker_in_current_directory", F = "file_picker", i = ":pipe bash" }

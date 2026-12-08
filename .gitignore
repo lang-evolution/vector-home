@@ -1,0 +1,29 @@
+# *
+# .*
+
+# !README.md
+# !.gitignore
+# !.bashrc
+# !.profile
+
+# !.config/
+# !.config/eww
+# !.config/eww/**
+# !.config/helix
+# !.config/hypr
+# !.config/hypr/**
+# !.config/helix/**
+# !.config/kitty
+# !.config/kitty/**
+# !.config/mako
+# !.config/mako/**
+# !.config/os-flake
+# !.config/os-flake/**
+# !.config/starship.toml
+# !.config/zls.json
+
+# !.helix/
+# !.helix/config.toml
+
+# !.custom-commands/
+# !.custom-commands/**
