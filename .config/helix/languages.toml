@@ -1,3 +1,9 @@
+# The builtin gotmpl git source was deleted, blocking hx --grammar build
+[[grammar]]
+name = "gotmpl"
+source = { git = "https://github.com/omertuc/tree-sitter-go-work", rev = "6dd9dd79fb51e9f2abc829d5e97b15015b6a8ae2" }
+
+
 [[language]]
 name = "typescript"
 language-servers = ["typescript", "coverage-lsp"]
@@ -87,7 +93,7 @@ comment-token = "--"
 command = "mm0-rs"
 args = ["server"]
 
+# Don't forget: hx --grammar fetch; hx --grammar build
 [[grammar]]
 name = "mm0"
-source = { git = "~/tree-sitter-mm0" }
-
+source = { git = "https://github.com/lang-evolution/tree-sitter-mm0", rev = "a741287b46bf61a161835a5dbbf2e392523fec19" }
