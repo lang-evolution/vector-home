@@ -96,4 +96,4 @@ args = ["server"]
 # Don't forget: hx --grammar fetch; hx --grammar build
 [[grammar]]
 name = "mm0"
-source = { git = "https://github.com/lang-evolution/tree-sitter-mm0", rev = "a741287b46bf61a161835a5dbbf2e392523fec19" }
+source = { git = "https://github.com/lang-evolution/tree-sitter-mm0", rev = "master" }
