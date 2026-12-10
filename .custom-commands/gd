@@ -1,2 +1,2 @@
-root=`git rev-parse --show-toplevel`
-git add $root; git diff HEAD
+# usage: gd <target_scope> (example: `gd README.md`)
+git diff HEAD -- $@
