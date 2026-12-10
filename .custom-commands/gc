@@ -1,1 +1,2 @@
-git commit -a; git push
+# Usage `gc <path>` (example: `gc README.md` adds README.md to the tracked files and commits it)
+git add $@ && git commit -- $@; git push

@@ -1,0 +1,3 @@
+# usage `gr <path>` (example: `gr README.md` reverts ./README.md to the previous commit)
+# actually stashes under the hood to the revert can be undone
+git stash -- $@
