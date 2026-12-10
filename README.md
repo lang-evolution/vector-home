@@ -1,14 +1,9 @@
-# Minimalistic NixOS and Hyprland WM Home Config
+# Andreas' Workspace
 
 * Eww - UI top bar
 * Helix - Code Editor (non language specific configs only)
 * Kitty - Terminal
 * Mako - Notifications
-
-## STYLE
-
-Device specific config does not go here,
-it's in a separate `lang-evolution/`
 
 todo style:
 
