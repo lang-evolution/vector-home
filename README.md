@@ -5,6 +5,12 @@
 * Kitty - Terminal
 * Mako - Notifications
 
+## STYLE
+
+Programming specific configuration (like helix language servers) do
+not go in here. They should be added to the project to facilitate
+ease of collaboration.
+
 todo style:
 
 * [goal] - [how]
