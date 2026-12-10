@@ -14,6 +14,7 @@
 * Use `~/<project>/.helix/languages.toml` instead `~/.config/helix/languages.toml`
 * helix - do not ignore ~/.* files
 * Experiment with guix and see if it is suitable for project build scripts
+* Experiment with a zero-persistence workflow
 
 ## Resources
 
