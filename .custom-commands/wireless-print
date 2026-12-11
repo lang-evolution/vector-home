@@ -1,0 +1,31 @@
+#! /usr/bin/env nix-shell
+#! nix-shell -i bash -p mupdf cups
+#
+# (example usage: `wireless-print HP1234 /tmp/somedoc.pdf`)
+
+set -ex
+
+printer_uri="ipp://$1/ipp/print"
+target_file="$2"
+tmp_instructions=/tmp/ipp-instructions-2f2bde42-bd48-4819-9f0f-47433800013a.ipp
+tmp_pwg=/tmp/pwg-2da4f187-b566-4c78-b9e2-6881549456b9.pwg
+
+cat << EOF > "$tmp_instructions"
+{
+    VERSION 2.0
+    OPERATION Print-Job
+    REQUEST-ID 42
+
+    GROUP operation-attributes-tag
+    ATTR charset "attributes-charset" "utf-8"
+    ATTR naturalLanguage "attributes-natural-language" "en"
+    ATTR uri "printer-uri" "$printer_uri"
+    ATTR name "requesting-user-name" "tc"
+    ATTR mimeMediaType "document-format" "application/pdf"
+
+    FILE "$tmp_pwg"
+}
+EOF
+
+# mutool convert -o $tmp_pwg "$target_file"
+ipptool -tv -f "$2" "$printer_uri" $tmp_instructions
