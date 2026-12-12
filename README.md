@@ -25,6 +25,9 @@ todo style:
 * Use `~/<project>/.helix/languages.toml` instead `~/.config/helix/languages.toml`
 * helix - do not ignore ~/.* files
 * Experiment with guix and see if it is suitable for project build scripts
+* helix - add keybinding to switch projects
+* helix - add keybinding to quickly commit the current buffer
+* helix - statusline git status?
 
 ## Resources
 
