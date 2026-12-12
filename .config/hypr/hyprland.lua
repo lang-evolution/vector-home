@@ -349,6 +349,7 @@ function vertical_invert(t)
 end
 
 hl.bind("F1",  vertical_invert)
+hl.bind("F2",  hl.dsp.focus({ workspace = "previous_per_monitor"}))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
