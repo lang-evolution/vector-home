@@ -1,3 +1,4 @@
+# Everything not specific to a device goes here
 (
   {
     config,
@@ -38,7 +39,6 @@
       inetutils
       inotify-tools
       kitty
-      lldb
       mako
       nil
       p7zip
@@ -56,7 +56,7 @@
     # -------------------------- FILESYSTEMS
 
     # TODO - move this to the forget configuration
-    fileSystems."/home/forget" = {
+    fileSystems."/home/temporary" = {
       device = "none";
       fsType = "tmpfs";
       options = [
@@ -83,7 +83,8 @@
 
     # -------------------------- USER
 
-    users.users.open = {
+    # 
+    users.users.desktop-manager = {
       createHome = true;
       isNormalUser = true;
       extraGroups = [

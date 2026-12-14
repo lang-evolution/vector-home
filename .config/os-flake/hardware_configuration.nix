@@ -41,7 +41,7 @@
     "nvidia-drm.modeset=1"
   ];
 
-  fileSystems."/home/axiom" = {
+  fileSystems."/home/" = {
     device = "none";
     fsType = "tmpfs";
     options = [
