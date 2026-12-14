@@ -32,6 +32,7 @@ todo style:
 * helix - add keybinding to quickly commit the current buffer
 * helix - statusline git status?
 * edit simplex flake to allow nix run git:...
+* setup tigerbeetle accounting
 
 ## Resources
 
