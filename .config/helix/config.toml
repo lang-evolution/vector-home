@@ -1,4 +1,4 @@
-theme = "vesper"
+theme = "yo_light"
 
 [editor]
 auto-save.after-delay.enable = true
@@ -30,6 +30,7 @@ j = { k = "normal_mode" }
 
 [keys.normal]
 "`" = ":e %{selection}"
+"~" = ":! %{selection}"
 q = ":write-quit-all"
 "A-f" = ":format"                                                                                 # Alt+f
 "A-a" = ":reload-all"                                                                             # Alt+a
