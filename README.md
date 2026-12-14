@@ -33,6 +33,7 @@ todo style:
 * helix - statusline git status?
 * edit simplex flake to allow nix run git:...
 * setup tigerbeetle accounting
+* restore stoand email from ios keystore (or exact name)
 
 ## Resources
 
