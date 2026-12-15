@@ -34,6 +34,7 @@ todo style:
 * edit simplex flake to allow nix run git:...
 * setup tigerbeetle accounting
 * restore stoand email from ios keystore (or exact name)
+* setup nix binary cache uploads, for super fast `nix run`
 
 ## Resources
 
