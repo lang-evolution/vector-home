@@ -23,7 +23,7 @@ todo style:
 2) sia `nix run <`
 
 
-* modify the helix app laucher, to suggest apps (like inkscape)
+* modify the hyprland app laucher, to suggest apps (like inkscape)
   that are not necessarily actually installed on the machine,
   but will be installed on demand if selected.
 
