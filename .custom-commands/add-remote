@@ -1,0 +1,4 @@
+# Add the remote "origin" if it does not exist,
+# if "origin" exists, add the given url as a second remote
+git remote add origin $@ || (git remote set-url --add origin $@ && echo "Added $@ as a push mirror")
+git remote -v
