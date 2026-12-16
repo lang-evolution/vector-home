@@ -17,9 +17,18 @@ todo style:
 
 ## TODO
 
+0) learn sia and backup+encrypt sensitive data on sia + 
+1) sia nix cache
+2) ramdisk dev env
+2) sia `nix run <`
+
+
+* modify the helix app laucher, to suggest apps (like inkscape)
+  that are not necessarily actually installed on the machine,
+  but will be installed on demand if selected.
+
 * use `nix run github....` to setup 'batteries inclucded' projects
 * make a flake-based tmpos system with no persistence EXCEPT nix cache
-* reconfigure `~/.config/os-flake` and install a fresh tmp os to a new partition
 * prevent forgetting to commit - make all projects submodules of this project
 * prevent sensitive data being persisted - create a "sensitive" overlay account
 * assert that every git repo has a backup (two remotes at least)
@@ -31,10 +40,10 @@ todo style:
 * helix - add keybinding to switch projects
 * helix - add keybinding to quickly commit the current buffer
 * helix - statusline git status?
-* edit simplex flake to allow nix run git:...
 * setup tigerbeetle accounting
 * restore stoand email from ios keystore (or exact name)
 * setup nix binary cache uploads, for super fast `nix run`
+* setup simplex and add first contact
 
 ## Resources
 
