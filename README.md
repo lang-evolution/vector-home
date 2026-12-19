@@ -1,11 +1,12 @@
 # Andreas' Workspace
 
+* Nix/NixOS - operating system and build cache 
 * Eww - UI top bar
 * Helix - Code Editor (non language specific configs only)
 * Kitty - Terminal
 * Mako - Notifications
 
-## Usage
+## Setup
 
 ### 0) Create bootable NixOS USB 
 
@@ -66,62 +67,53 @@ sudo nixos install .config/os-flake#nixos
 ### 9) Boot into the new system
 
 
-### 10) Clone this repository into the home directory
+### 10) Clone this repository into the `ui-manager` home directory
 
 ```bash
-git clone SOME_GIT_URL $HOME
+git clone SOME_GIT_URL /home/ui-manager
 ```
 
 ### 11) Reboot
 
-### 12) DONE!
+## Usage
 
-## STYLE
+### `/developer` user
 
-Programming specific configuration (like helix language servers) do
-not go in here. They should be added to the project to facilitate
-ease of collaboration.
+`/home/developer` is mounted to `tmpfs`.
 
-todo style:
+The terminal is run under `developer` by default.
 
-* [goal] - [how]
+All build artifacts should be cached using nix's cache system.
+Nix's cache system allows packages to be built once instead of on every dev system.
 
-## TODO
+### `/ui-manager` user
 
-0) learn sia and backup+encrypt sensitive data on sia + 
-1) sia nix cache
-2) ramdisk dev env
-2) sia `nix run <`
+Note: the terminal application (kitty) starts under the developer user.
 
+To update ui related configuration, like `/home/ui-manager/.config/hypr/hyprland.lua`:
 
-* modify the hyprland app laucher, to suggest apps (like inkscape)
-  that are not necessarily actually installed on the machine,
-  but will be installed on demand if selected.
+```bash
+su ui-manager
+hx ~/.config/hypr/hyprland.lua
+```
 
-* use `nix run github....` to setup 'batteries inclucded' projects
-* make a flake-based tmpos system with no persistence EXCEPT nix cache
-* prevent forgetting to commit - make all projects submodules of this project
-* prevent sensitive data being persisted - create a "sensitive" overlay account
-* assert that every git repo has a backup (two remotes at least)
-* amnesiac account + fresh "open" user (to clear the mess in the home dir)
-* custom black/white cursor in inkscape
-* Use `~/<project>/.helix/languages.toml` instead `~/.config/helix/languages.toml`
-* helix - do not ignore ~/.* files
-* Experiment with guix and see if it is suitable for project build scripts
-* helix - add keybinding to switch projects
-* helix - add keybinding to quickly commit the current buffer
-* helix - statusline git status?
-* setup tigerbeetle accounting
-* restore stoand email from ios keystore (or exact name)
-* setup nix binary cache uploads, for super fast `nix run`
-* setup simplex and add first contact
+To update the os:
+
+```bash
+su ui-manager
+cd ~/.config/os-flake
+hx ~/.config/os-flake
+sudo nixos-rebuild switch --flake .#nixos
+```
 
 ## Resources
 
-mynixos.com - to get structure of nix configs
+[mynixos.com]() - to get structure of nix configs
 
+## TODO
 
-## Style guide
-
-* nix packages that are not needed for gui apps
-  should be invoked on demand (see `./.custom-commands/pj`)
+* setup simplex and add first contact
+* setup nix binary cache uploads, for super fast `nix run`
+* assert that every git repo has a backup (two remotes at least)
+* helix - add keybinding to switch projects
+* helix - add keybinding to quickly commit the current buffer
