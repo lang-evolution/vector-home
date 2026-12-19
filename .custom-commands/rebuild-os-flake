@@ -1,2 +1,1 @@
-set -e
-sudo nixos-rebuild switch --flake ~/.config/os-flake/#vector
+sudo nixos-rebuild switch --flake ~/.config/os-flake/#nixos

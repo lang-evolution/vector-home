@@ -51,7 +51,7 @@ TODO - THIS DOCUMENTATION SECTION IS INCOMPLETE
 
 ### 7) Auto-generate `hardware-configuration.nix`
 
-`.config/os-flake/hardware-configuration.nix` is in `.gitignore` and must be auto generated.
+This will update `./config/os-flake/hardware-configuration.nix`.
 
 ```bash
 nixos-generate-config --flake --dir .config/os-flake
