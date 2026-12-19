@@ -112,6 +112,7 @@ sudo nixos-rebuild switch --flake .#nixos
 
 ## TODO
 
+* start kitty as `developer` user
 * setup simplex and add first contact
 * setup nix binary cache uploads, for super fast `nix run`
 * assert that every git repo has a backup (two remotes at least)
