@@ -3,6 +3,7 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
+  inputs,
   lib,
   pkgs,
   system,
@@ -43,7 +44,7 @@
     git
     helix
     htop
-    hyprland
+    # hyprland
     hyprlauncher
     hyprpaper
     inetutils
@@ -66,7 +67,7 @@
 
   # ui-manager / developer setup is designed
   # to keep ui-specific configuration from mixing
-  # with development tool binaries and configuration 
+  # with development tool binaries and configuration
 
   users.users.ui-manager = {
     createHome = true;
@@ -162,20 +163,20 @@
     };
   };
 
-  # --- XDG Portals ---
-  # XDG portals are essential for Wayland applications to interact
-  # with the desktop environment (e.g., file dialogs, screenshots).
-  xdg.portal = {
-    enable = true;
-    wlr.enable = true; # Enable the wlroots-specific portal implementation
-    # Add other portals as needed, e.g., for GTK or KDE.
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-hyprland
-    ];
-    config.common = {
-      default = [ "gtk" ];
-    };
-  };
+  # # --- XDG Portals ---
+  # # XDG portals are essential for Wayland applications to interact
+  # # with the desktop environment (e.g., file dialogs, screenshots).
+  # xdg.portal = {
+  #   enable = true;
+  #   wlr.enable = true; # Enable the wlroots-specific portal implementation
+  #   # Add other portals as needed, e.g., for GTK or KDE.
+  #   extraPortals = with pkgs; [
+  #     xdg-desktop-portal-hyprland
+  #   ];
+  #   config.common = {
+  #     default = [ "gtk" ];
+  #   };
+  # };
 
   # Enable OpenGL
   hardware = {
@@ -197,20 +198,31 @@
       vulkan-validation-layers
       vulkan-headers
     ];
+
+    hyprland = {
+      enable = true;
+      # set the flake package
+      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+      # make sure to also set the portal package, so that they are in sync
+      portalPackage =
+        inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+      xwayland.enable = true; # Xwayland can be disabled.
+      withUWSM = true; # recommended for most users
+    };
   };
 
   services.chrony.enable = true;
 
-  services.greetd = {
-    enable = true;
-    settings = {
-      # Configure the initial session for autologin
-      default_session = {
-        command = "${pkgs.hyprland}/bin/start-hyprland";
-        user = "ui-manager";
-      };
-    };
-  };
+  # services.greetd = {
+  #   enable = true;
+  #   settings = {
+  #     # Configure the initial session for autologin
+  #     default_session = {
+  #       command = "${pkgs.hyprland}/bin/start-hyprland";
+  #       user = "ui-manager";
+  #     };
+  #   };
+  # };
 
   # Sound
   services.pipewire = {

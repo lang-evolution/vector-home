@@ -5,7 +5,7 @@
     # i.e. nixos-24.11
     # Use `nix flake update` to update the flake to the latest revision of the chosen release channel.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    hyprland.url = "github:hyprwm/Hyprland";
   };
   outputs =
     inputs@{ self, nixpkgs, ... }:
@@ -21,6 +21,7 @@
     in
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
         system = "x86_64-linux";
         pkgs = pkgs;
         modules = [
