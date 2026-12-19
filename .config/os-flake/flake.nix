@@ -7,14 +7,26 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     # nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
-  outputs = inputs@{ self, nixpkgs, ... }: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+  outputs =
+    inputs@{ self, nixpkgs, ... }:
+    let
       system = "x86_64-linux";
-      modules = [
-        ./hardware-configuration.nix
-        ./configuration.nix
-      ];
+      pkgs = import nixpkgs {
+        inherit system;
+        overlays = [ ];
+        config = {
+          allowUnfree = true;
+        };
+      };
+    in
+    {
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        pkgs = pkgs;
+        modules = [
+          ./hardware-configuration.nix
+          ./configuration.nix
+        ];
+      };
     };
-  };
 }
-
