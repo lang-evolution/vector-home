@@ -64,7 +64,28 @@
   ];
   # -------------------------- USER
 
-  users.users.axiom = {
+  # ui-manager / developer setup is designed
+  # to keep ui-specific configuration from mixing
+  # with development tool binaries and configuration 
+
+  users.users.ui-manager = {
+    createHome = true;
+    isNormalUser = true;
+    extraGroups = [
+      "audio"
+      "dfu_utils"
+      "docker"
+      "jackaudio"
+      "lp"
+      "networkmanager"
+      "scanner"
+      "video"
+      "wheel"
+      "wireshark"
+    ];
+  };
+
+  users.users.developer = {
     createHome = true;
     isNormalUser = true;
     extraGroups = [

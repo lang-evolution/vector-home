@@ -20,7 +20,9 @@
 
   boot.initrd.luks.devices."nixos_data_project".device = "/dev/disk/by-uuid/60af1201-d171-4270-bba6-5ffd0f991925";
 
-  fileSystems."/home/axiom" =
+  # The developer user always starts with an empty workspace
+  # since interface related configuration is managed by the user `ui-manager`
+  fileSystems."/home/developer" =
     { device = "none";
       fsType = "tmpfs";
     };
