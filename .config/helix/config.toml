@@ -1,4 +1,4 @@
-theme = "yo_light"
+theme = "ferra"
 
 [editor]
 auto-save.after-delay.enable = true
@@ -19,9 +19,9 @@ right = [
   "position-percentage",
   "total-line-numbers",
 ]
-center = [
-  "file-absolute-path"
-]
+# center = [
+#   "file-absolute-path"
+# ]
 diagnostics = ["warning", "error"]
 workspace-diagnostics = ["warning", "error"]
 
