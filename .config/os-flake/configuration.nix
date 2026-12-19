@@ -207,7 +207,7 @@
       # Configure the initial session for autologin
       default_session = {
         command = "${pkgs.hyprland}/bin/start-hyprland";
-        user = "tab";
+        user = "ui-manager";
       };
     };
   };
