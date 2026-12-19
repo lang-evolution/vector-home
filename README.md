@@ -1,6 +1,6 @@
 # Andreas' Workspace
 
-* Nix/NixOS - operating system and build cache 
+* Nix/NixOS - operating system and build system+cache 
 * Eww - UI top bar
 * Helix - Code Editor (non language specific configs only)
 * Kitty - Terminal
