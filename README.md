@@ -5,6 +5,75 @@
 * Kitty - Terminal
 * Mako - Notifications
 
+## Usage
+
+### 0) Create bootable NixOS USB 
+
+Download `https://channels.nixos.org/nixos-26.11/latest-nixos-graphical-x86_64-linux.iso`
+and copy it onto a usb with `dd`.
+
+### 1) Boot onto the NixOS USB
+
+### 2) Find the target disk
+
+Important: ensure no important data remains on the target drive!
+
+```bash
+lsblk -f
+
+export TARGET=/dev/SOME_DISK_FOUND_ON_LSBLK
+```
+
+### 3) Secure erase the NVMe drive (optional)
+
+This only works if `TARGET` from the last step is `/dev/nvme<SOMETHING>`
+
+```bash
+nix-shell -p nvme-cli --run "sudo nvme format -s 2 $TARGET"
+```
+
+### 4) Partition the disk
+
+TODO - THIS DOCUMENTATION SECTION IS INCOMPLETE
+
+```bash
+ls $TARGET && \
+echo -e "size=128M,type=uefi,bootable\nsize=32G,type=linux\nsize=+,type=linux" | sudo sfdisk --wipe always "$TARGET"
+```
+
+### 5) Format the partitions
+
+TODO - THIS DOCUMENTATION SECTION IS INCOMPLETE
+
+### 6) Mount the partitions
+
+TODO - THIS DOCUMENTATION SECTION IS INCOMPLETE
+
+### 7) Auto-generate `hardware-configuration.nix`
+
+```bash
+nixos-generate-config --flake --dir .config/os-flake
+```
+
+### 8) Install the configuration
+
+```bash
+sudo nixos install .config/os-flake#nixos
+```
+
+### 9) Boot into the new system
+
+
+### 10) Clone this repository into the home directory
+
+```bash
+git clone SOME_GIT_URL $HOME
+```
+
+### 11) Reboot
+
+### 12) DONE!
+
 ## STYLE
 
 Programming specific configuration (like helix language servers) do
