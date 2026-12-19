@@ -3,7 +3,7 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
-  inputs,
+  config,
   lib,
   pkgs,
   system,
@@ -44,9 +44,10 @@
     git
     helix
     htop
-    # hyprland
+    hyprland
     hyprlauncher
     hyprpaper
+    hyprcursor
     inetutils
     inotify-tools
     kitty
@@ -163,20 +164,20 @@
     };
   };
 
-  # # --- XDG Portals ---
-  # # XDG portals are essential for Wayland applications to interact
-  # # with the desktop environment (e.g., file dialogs, screenshots).
-  # xdg.portal = {
-  #   enable = true;
-  #   wlr.enable = true; # Enable the wlroots-specific portal implementation
-  #   # Add other portals as needed, e.g., for GTK or KDE.
-  #   extraPortals = with pkgs; [
-  #     xdg-desktop-portal-hyprland
-  #   ];
-  #   config.common = {
-  #     default = [ "gtk" ];
-  #   };
-  # };
+  # --- XDG Portals ---
+  # XDG portals are essential for Wayland applications to interact
+  # with the desktop environment (e.g., file dialogs, screenshots).
+  xdg.portal = {
+    enable = true;
+    wlr.enable = true; # Enable the wlroots-specific portal implementation
+    # Add other portals as needed, e.g., for GTK or KDE.
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-hyprland
+    ];
+    config.common = {
+      default = [ "gtk" ];
+    };
+  };
 
   # Enable OpenGL
   hardware = {
@@ -189,6 +190,7 @@
   };
 
   programs = {
+    starship.enable = true;
     fuse.userAllowOther = true;
     ssh.startAgent = true;
     nix-ld.enable = true;
@@ -201,11 +203,13 @@
 
     hyprland = {
       enable = true;
+
       # set the flake package
-      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-      # make sure to also set the portal package, so that they are in sync
-      portalPackage =
-        inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+      # package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+      # # make sure to also set the portal package, so that they are in sync
+      # portalPackage =
+      #   inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+
       xwayland.enable = true; # Xwayland can be disabled.
       withUWSM = true; # recommended for most users
     };
@@ -235,6 +239,12 @@
     # jack.enable = true;
   };
 
+  environment.variables = with pkgs; {
+    PATH = "$PATH:/run/opengl-driver/lib:${cudatoolkit}/bin:$HOME/.local/bin";
+    # LD_LIBRARY_PATH = "${cudatoolkit}/lib64:${linuxPackages.nvidia_x11}/lib:$LD_LIBRARY_PATH";
+    CUDA_PATH = "${cudaPackages.cudatoolkit}";
+  };
+
   # Wayland-specific env vars
   environment.sessionVariables = {
     WLR_NO_HARDWARE_CURSORS = "1"; # fixes invisible cursor
@@ -256,4 +266,16 @@
   };
 
   services.blueman.enable = true;
+
+  # Gpu
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    open = true;
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.beta;
+  };
+
+  # Load nvidia driver for Xorg and Wayland
+  services.xserver.videoDrivers = [ "nvidia" ];
 }
