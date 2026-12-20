@@ -1,1 +1,1 @@
-sudo nixos-rebuild switch --flake ~/.config/os-flake/#nixos
+sudo nixos-rebuild switch --flake .config/os-flake#nixos
