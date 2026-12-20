@@ -69,7 +69,6 @@
   # ui-manager / developer setup is designed
   # to keep ui-specific configuration from mixing
   # with development tool binaries and configuration
-
   users.users.ui-manager = {
     createHome = true;
     isNormalUser = true;
@@ -217,16 +216,16 @@
 
   services.chrony.enable = true;
 
-  # services.greetd = {
-  #   enable = true;
-  #   settings = {
-  #     # Configure the initial session for autologin
-  #     default_session = {
-  #       command = "${pkgs.hyprland}/bin/start-hyprland";
-  #       user = "ui-manager";
-  #     };
-  #   };
-  # };
+  services.greetd = {
+    enable = true;
+    settings = {
+      # Configure the initial session for autologin
+      default_session = {
+        # command = "${pkgs.hyprland}/bin/start-hyprland";
+        user = "ui-manager";
+      };
+    };
+  };
 
   # Sound
   services.pipewire = {
