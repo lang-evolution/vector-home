@@ -7,3 +7,5 @@ export EDITOR="hx"
 export HISTCONTROL="ignorespace"
 
 ssh-add -q ~/.ssh/id_ed25519
+
+eval "$(starship init bash)"
