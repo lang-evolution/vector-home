@@ -29,8 +29,10 @@ workspace-diagnostics = ["warning", "error"]
 j = { k = "normal_mode" }
 
 [keys.normal]
-"`" = ":e %{selection}"
-"~" = ":! %{selection}"
+# "`" = [ ":run-shell-command history > /tmp/hx_bash_history.sh" ]
+# ":e /tmp/hx_bash_history.sh", ":reload" ]
+# "`" = ":e %{selection}"
+# "~" = ":! %{selection}"
 q = ":write-quit-all"
 "A-f" = ":format"                                                                                 # Alt+f
 "A-a" = ":reload-all"                                                                             # Alt+a
