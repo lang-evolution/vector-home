@@ -94,7 +94,7 @@ hl.on("monitor.added", on_monitor_change)
 
 -- Set programs that you use
 -- local terminal    = "source ~/.active_project && kitty -d $ACTIVE_PROJECT"
-local terminal    = "kitty"
+local terminal    = "ghostty"
 local fileManager = "dolphin"
 local menu        = "hyprlauncher"
 
