@@ -50,6 +50,7 @@
     hyprcursor
     inetutils
     inotify-tools
+    ghostty
     kitty
     mako
     nil
@@ -63,6 +64,7 @@
     usbutils
     wget
     wl-clipboard
+    starship
   ];
   # -------------------------- USER
 
@@ -215,17 +217,6 @@
   };
 
   services.chrony.enable = true;
-
-  services.greetd = {
-    enable = true;
-    settings = {
-      # Configure the initial session for autologin
-      default_session = {
-        # command = "${pkgs.hyprland}/bin/start-hyprland";
-        user = "ui-manager";
-      };
-    };
-  };
 
   # Sound
   services.pipewire = {
