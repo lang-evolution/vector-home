@@ -27,12 +27,18 @@
   i18n.defaultLocale = "en_US.UTF-8";
   services.automatic-timezoned.enable = true;
 
+  # -------------------------- VIRTUALIZATION
+
+  virtualisation.virtualbox.host.enable = true;
+  users.extraGroups.vboxusers.members = [ "user-with-access-to-virtualbox" ];
+
   # -------------------------- PACKAGES
   #
   # style reminder: packages needed for a project should
   # be loaded on demand and not hardcoded here
 
   environment.systemPackages = with pkgs; [
+    config.boot.kernelPackages.digimend
     brightnessctl
     chromium
     cryptsetup
@@ -179,6 +185,8 @@
       default = [ "gtk" ];
     };
   };
+
+  services.xserver.digimend.enable = true;
 
   # Enable OpenGL
   hardware = {
