@@ -7,11 +7,13 @@
 !.profile
 
 !.config/
+!.config/ghostty
+!.config/ghostty/**
 !.config/eww
 !.config/eww/**
-!.config/helix
 !.config/hypr
 !.config/hypr/**
+!.config/helix
 !.config/helix/**
 .config/helix/runtime
 !.config/kitty
